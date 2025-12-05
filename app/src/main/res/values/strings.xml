@@ -1,5 +1,13 @@
 <resources>
     <string name="app_name">Sav</string>
     <string name="str_cuenta"><u>¡Regístrate!</u></string>
+    <string name="str_olvidarcontraseña"><u>¿Olvidaste tu contraseña?</u></string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_main2">MainActivity2</string>
+    <string name="title_home">Inicio</string>
+    <string name="title_dashboard">Productos</string>
+    <string name="title_notifications">Datos</string>
+    <string name="title_carrito">Carrito</string>
+    <string name="title_activity_main">MainActivity</string>
 
 </resources>

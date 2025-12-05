@@ -1,6 +1,7 @@
 package com.victor.sav
 
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -22,13 +23,30 @@ class registrarse : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_registrarse)
 
-        val txtnombre_nuevo: TextView = findViewById(R.id.txtNombre)
-        val txtemail_nuevo: TextView = findViewById(R.id.edtCorreoNuevo)
-        val txtpassword_nuevo: TextView = findViewById(R.id.edtContraseñaNueva)
-        val txtconfirmarpassword_nuevo: TextView = findViewById(R.id.edtConfirmarContraseñaNuevo)
+        val textViewAtras: TextView = findViewById(R.id.textViewAtras)
+        textViewAtras.setOnClickListener {
+            val intent = Intent(this, MainActivity2::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            startActivity(intent)
+            finish() // Cierra esta actividad
+        }
+
+        val txtnombre_nuevo: TextView = findViewById(R.id.txtNombreLayout)
+        val txtemail_nuevo: TextView = findViewById(R.id.edtCorreoNuevoLayout)
+        val txtpassword_nuevo: TextView = findViewById(R.id.edtContraseñaNuevaLayout)
+        val txtconfirmarpassword_nuevo: TextView = findViewById(R.id.edtConfirmarContraseñaNuevoLayout)
         val btnregistarsenuevo: TextView = findViewById(R.id.btnRegistrarseNuevo)
-        val passwordStrengthProgressBar: ProgressBar = findViewById(R.id.passwordStrengthProgressBar)
-        val passwordStrengthText: TextView = findViewById(R.id.passwordStrengthText)
+
+        val roundedDrawable = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = resources.getDimension(R.dimen.corner_radius)
+            setColor(resources.getColor(R.color.colorHintText))
+        }
+        txtnombre_nuevo.background = roundedDrawable
+        txtemail_nuevo.background = roundedDrawable
+        txtpassword_nuevo.background = roundedDrawable
+        txtconfirmarpassword_nuevo.background = roundedDrawable
+
 
         val emailPattern = "[a-zA-Z0-9._-]+@[a-z]+\\.[a-z]{3,}"
 
@@ -39,24 +57,37 @@ class registrarse : AppCompatActivity() {
             val nombre = txtnombre_nuevo.text.toString()
 
             if (nombre.isEmpty()) {
-                Toast.makeText(baseContext, "Por favor, introduce tu nombre", Toast.LENGTH_SHORT).show()
+                Toast.makeText(baseContext, "Por favor, introduce tu nombre", Toast.LENGTH_SHORT)
+                    .show()
                 return@setOnClickListener
             }
 
             if (!email.matches(emailPattern.toRegex())) {
-                Toast.makeText(baseContext, "Por favor, introduce un correo electrónico válido", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    baseContext,
+                    "Por favor, introduce un correo electrónico válido",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
             if (pass1.isEmpty() || pass2.isEmpty()) {
-                Toast.makeText(baseContext, "Por favor, introduce una contraseña", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    baseContext,
+                    "Por favor, introduce una contraseña",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
             if (pass1 == pass2) {
                 createAccount(email, pass1, nombre)
             } else {
-                Toast.makeText(baseContext, "Las contraseñas no coinciden. Por favor, inténtalo de nuevo.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    baseContext,
+                    "Las contraseñas no coinciden. Por favor, inténtalo de nuevo.",
+                    Toast.LENGTH_SHORT
+                ).show()
                 txtconfirmarpassword_nuevo.requestFocus()
             }
         }
@@ -102,7 +133,7 @@ class registrarse : AppCompatActivity() {
 
         txtconfirmarpassword_nuevo.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
-                // Aquí puedes llamar a tu función de registro
+
                 true
             } else {
                 false
@@ -111,19 +142,37 @@ class registrarse : AppCompatActivity() {
 
         firebaseAuth = FirebaseAuth.getInstance()
     }
-
     private fun createAccount(email: String, password: String, nombre: String) {
-        firebaseAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(this) { task ->
+        firebaseAuth.createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    sendEmailVerification()
+                    Toast.makeText(baseContext, "Válide su correo en Gmail. ", Toast.LENGTH_SHORT)
+                        .show()
+                    val intent = Intent(this, MainActivity2::class.java)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        baseContext,
+                        "Ha ocurrido un error. Correo ya existente",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+    }
+
+    private fun sendEmailVerification() {
+        val user = firebaseAuth.currentUser!!
+        user.sendEmailVerification().addOnCompleteListener(this) { task ->
             if (task.isSuccessful) {
-                Toast.makeText(baseContext, "Registrado con Éxito", Toast.LENGTH_SHORT).show()
-                val intent = Intent(this, MainActivity::class.java)
-                startActivity(intent)
-                finish() // Para cerrar la actividad actual y evitar que el usuario regrese presionando el botón de retroceso
+
             } else {
-                Toast.makeText(baseContext, "Ha ocurrido un error. Por favor, revisa los datos e inténtalo de nuevo." + task.exception, Toast.LENGTH_SHORT).show()
+
             }
         }
     }
+
 
     private fun updatePasswordStrength(password: String) {
         var strength = 0
@@ -143,23 +192,6 @@ class registrarse : AppCompatActivity() {
         if (password.contains(Regex("[^a-zA-Z0-9]"))) {
             strength++
         }
-
-        findViewById<ProgressBar>(R.id.passwordStrengthProgressBar).progress = strength
-
-        val strengthColor = when (strength) {
-            in 0..1 -> ContextCompat.getColor(this, R.color.colorWeak)
-            in 2..4 -> ContextCompat.getColor(this, R.color.colorMedium)
-            5 -> ContextCompat.getColor(this, R.color.colorStrong)
-            else -> ContextCompat.getColor(this, R.color.colorWeak)
-        }
-
-        findViewById<ProgressBar>(R.id.passwordStrengthProgressBar).progressDrawable.setTint(strengthColor)
-        findViewById<TextView>(R.id.passwordStrengthText).text = when (strength) {
-            in 0..1 -> "Contraseña Débil"
-            in 2..4 -> "Contraseña Media"
-            5 -> "Contraseña Fuerte"
-            else -> "Contraseña Débil"
-        }
-        findViewById<TextView>(R.id.passwordStrengthText).setTextColor(strengthColor)
     }
 }
+
