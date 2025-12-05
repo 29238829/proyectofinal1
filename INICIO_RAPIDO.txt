@@ -1,0 +1,193 @@
+═════════════════════════════════════════════════════════════════════════════════
+  GUÍA DE INICIO RÁPIDO - SAV2 (Smart QR)
+═════════════════════════════════════════════════════════════════════════════════
+
+📱 CARACTERÍSTICAS NUEVAS IMPLEMENTADAS:
+✅ Actualización a Android 15 (SDK 35)
+✅ Carrito de compras funcional
+✅ Botón para descargar QR
+✅ Bottom navigation con 4 tabs
+
+═════════════════════════════════════════════════════════════════════════════════
+🚀 PASOS PARA EJECUTAR:
+═════════════════════════════════════════════════════════════════════════════════
+
+1. ABRE ANDROID STUDIO
+   - Selecciona "Open Project"
+   - Navega a: C:\Users\david\AndroidStudioProjects\Sav2
+   - Abre la carpeta Sav2
+
+2. ESPERA A QUE SE SINCRONICE GRADLE
+   - Verifica la barra inferior derecha
+   - Debe mostrar "Gradle sync completed successfully"
+   - Esto puede tardar 2-5 minutos
+
+3. SI HAY ERROR DURANTE LA SINCRONIZACIÓN:
+   a) File → Settings → Build, Execution, Deployment → Gradle
+   b) En "Gradle VM options" escribe: -Xmx2048m
+   c) Haz clic en Apply → OK
+   d) Intenta sincronizar de nuevo
+
+4. COMPILA EL PROYECTO
+   - Build → Make Project (Ctrl + F9)
+   - Espera a que termine (sin errores rojos)
+   - Si hay errores, ve a la sección "SOLUCIÓN DE ERRORES"
+
+5. EJECUTA LA APP
+   - Inicia un emulador o conecta un dispositivo Android
+   - Run → Run 'app' (Shift + F10)
+   - Selecciona el dispositivo
+   - Espera a que se instale y execute
+
+═════════════════════════════════════════════════════════════════════════════════
+📋 VERIFICACIÓN RÁPIDA DESPUÉS DE EJECUTAR:
+═════════════════════════════════════════════════════════════════════════════════
+
+□ Login funciona con tu cuenta Firebase
+□ Tab "Inicio" muestra saludo
+□ Tab "Productos" muestra 10 camisas
+□ Botón "Agregar al Carrito" en cada producto
+□ Tab "Carrito" muestra productos agregados
+□ Total de carrito calcula correctamente
+□ Tab "Datos" genera QR
+□ Botón "DESCARGAR" guarda QR como PNG
+
+═════════════════════════════════════════════════════════════════════════════════
+🆘 SOLUCIÓN RÁPIDA DE ERRORES:
+═════════════════════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Cannot find symbol: CartViewModel"
+✅ SOLUCIÓN:
+   1. File → Invalidate Caches → Invalidate and Restart
+   2. Espera a que reinicie
+   3. Build → Rebuild Project
+
+❌ ERROR: "JAVA_HOME is not set"
+✅ SOLUCIÓN:
+   1. File → Project Structure
+   2. En "SDK Location" verifica el JDK
+   3. O establece JAVA_HOME:
+      setx JAVA_HOME "C:\Program Files\Java\jdk-11"
+
+❌ ERROR: "The app crashes immediately"
+✅ SOLUCIÓN:
+   1. View → Tool Windows → Logcat
+   2. Busca el error en rojo
+   3. Revisa la sección "ERRORES COMUNES.md"
+
+❌ ERROR: "Compilation failed"
+✅ SOLUCIÓN:
+   1. Build → Clean Project
+   2. File → Invalidate Caches → Invalidate and Restart
+   3. Build → Rebuild Project
+
+═════════════════════════════════════════════════════════════════════════════════
+📚 DOCUMENTACIÓN INCLUIDA:
+═════════════════════════════════════════════════════════════════════════════════
+
+✓ GUIA_COMPILACION.md
+  → Pasos detallados para compilar
+  → Características implementadas
+  → Solución de errores comunes
+
+✓ ERRORES_COMUNES.md
+  → 10 errores más frecuentes con soluciones
+  → Checklist de verificación
+  → Instrucciones paso a paso
+
+✓ CAMBIOS_REALIZADOS.md
+  → Resumen completo de todos los cambios
+  → Archivos nuevos y modificados
+  → Diagramas de flujo
+
+═════════════════════════════════════════════════════════════════════════════════
+🎯 ESTRUCTURA DE NAVEGACIÓN:
+═════════════════════════════════════════════════════════════════════════════════
+
+Bottom Navigation (4 Tabs):
+
+1️⃣ INICIO (Home)
+   → Saludo dinámico según hora
+   → Material Design
+
+2️⃣ PRODUCTOS (Dashboard)
+   → Lista de 10 camisas
+   → Botón "Agregar al Carrito"
+   → Precios: Q120 - Q190
+
+3️⃣ DATOS (Notifications)
+   → Generador de QR
+   → 5 campos de entrada
+   → Botón "GENERAR"
+   → Botón "DESCARGAR" (nuevo)
+
+4️⃣ CARRITO (Cart) [NUEVO]
+   → Productos agregados
+   → Cantidad con +/-
+   → Total calculado
+   → Procesar compra
+
+═════════════════════════════════════════════════════════════════════════════════
+💾 ARCHIVOS IMPORTANTES:
+═════════════════════════════════════════════════════════════════════════════════
+
+Código Kotlin:
+• app/src/main/java/com/victor/sav/CartItem.kt (NUEVO)
+• app/src/main/java/com/victor/sav/CartViewModel.kt (NUEVO)
+• app/src/main/java/com/victor/sav/CartAdapter.kt (NUEVO)
+• app/src/main/java/com/victor/sav/ui/carrito/CarritoFragment.kt (NUEVO)
+• app/src/main/java/com/victor/sav/ui/dashboard/DashboardFragment.kt (MODIFICADO)
+• app/src/main/java/com/victor/sav/ui/notifications/NotificationsFragment.kt (MODIFICADO)
+• app/src/main/java/com/victor/sav/CustomAdapter.kt (MODIFICADO)
+
+Layouts:
+• app/src/main/res/layout/fragment_carrito.xml (NUEVO)
+• app/src/main/res/layout/card_cart_layout.xml (NUEVO)
+• app/src/main/res/layout/card_layout.xml (MODIFICADO)
+• app/src/main/res/layout/fragment_notifications.xml (MODIFICADO)
+
+Configuración:
+• app/src/main/res/menu/bottom_nav_menu.xml (MODIFICADO)
+• app/src/main/res/navigation/mobile_navigation.xml (MODIFICADO)
+• app/src/main/res/values/strings.xml (MODIFICADO)
+• app/src/main/AndroidManifest.xml (MODIFICADO)
+• app/build.gradle.kts (MODIFICADO)
+• gradle/libs.versions.toml (MODIFICADO)
+
+═════════════════════════════════════════════════════════════════════════════════
+⚙️ REQUISITOS TÉCNICOS:
+═════════════════════════════════════════════════════════════════════════════════
+
+Hardware:
+• Emulador Android o dispositivo físico
+• Android 8.0+ (SDK 26+)
+• 2GB RAM mínimo
+
+Software:
+• Android Studio 2023.1 o superior
+• Java 11 o superior
+• Gradle 8.7.3
+• Kotlin 2.0.0
+
+Internet:
+• Conexión para Firebase
+• Sincronización de Gradle
+
+═════════════════════════════════════════════════════════════════════════════════
+📞 NOTAS FINALES:
+═════════════════════════════════════════════════════════════════════════════════
+
+✓ El carrito se reinicia cuando cierras la app (sin base de datos)
+✓ Los QR se guardan en: Pictures/QR_yyyyMMdd_HHmmss.png
+✓ Firebase debe estar configurado en el proyecto
+✓ Todos los cambios mantienen el diseño original
+
+═════════════════════════════════════════════════════════════════════════════════
+🎉 ¡LISTO! Ahora puedes ejecutar tu aplicación.
+
+Si encuentras problemas, consulta:
+→ GUIA_COMPILACION.md (pasos detallados)
+→ ERRORES_COMUNES.md (soluciones específicas)
+→ CAMBIOS_REALIZADOS.md (documentación completa)
+
+═════════════════════════════════════════════════════════════════════════════════
